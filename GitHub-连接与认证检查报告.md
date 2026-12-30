@@ -103,3 +103,32 @@ gh repo list --limit 50
 gh api user/orgs --jq '.[].login'
 gh api rate_limit --jq '.resources.core'
 ```
+
+---
+
+## 七、复检结果（建仓后，2026-12-30 16:26 GMT+8）
+
+按建议创建首个仓库后，仓库权限已可验证并通过。
+
+| 检查项 | 结果 | 状态 |
+|---|---|---|
+| 新建仓库 | `20041020zgx/gh-connection-report`（public） | ✅ |
+| 仓库地址 | https://github.com/20041020zgx/gh-connection-report | ✅ |
+| 默认分支 | `main`，已推送 1 个提交（`a88e85d`） | ✅ |
+| 仓库内容 | `GitHub-连接与认证检查报告.md` | ✅ |
+| 权限矩阵 | `admin: true, maintain: true, push: true, pull: true, triage: true` | ✅ 拥有完整所有者权限 |
+| `gh repo list` | 已能列出 1 个仓库 | ✅ |
+| 写操作验证 | 建仓 + push 均成功 | ✅ |
+| 组织权限 | 仍为 0（未加入任何组织） | — 无对象 |
+
+**结论：命令行的仓库读写权限确认可用，账号已从「空账号」变为「有 1 个公开仓库」。**
+
+### 初始化本地仓库时用到的 git 配置
+
+```bash
+git config user.name  "20041020zgx"
+git config user.email "20041020zgx@users.noreply.github.com"
+```
+
+> 注意：`user.email` 用了 GitHub 提供的 noreply 地址，不暴露真实邮箱。
+> 如想改用真实邮箱，先执行 `gh auth refresh -h github.com -s user:email` 再查看。
